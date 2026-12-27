@@ -21,13 +21,16 @@ const InstBank = (() => {
     if (!def) throw new Error('unknown instrument ' + id);
     const p = (async () => {
       ensureAudio();
-      const zones = await Promise.all(def.z.map(async ([k, f]) => {
+      const all = await Promise.all(def.z.map(async ([k, f]) => {
         const r = await fetch('samples/' + f);
         if (!r.ok) throw new Error('missing ' + f);
-        const b = await App.ctx.decodeAudioData(await r.arrayBuffer());
+        const b = await App.ctx.decodeAudioData(await r.arrayBuffer()).catch(() => null);
+        if (!b) { console.warn('Skipped an unreadable note file: ' + f); return null; } // the notes next to it fill in
         const L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L;
         return { k, L, R, sr: b.sampleRate };
       }));
+      const zones = all.filter(Boolean);
+      if (!zones.length) throw new Error('no readable notes in ' + id);
       const bank = { id, def, zones, rel: def.rel || 0.25, g: def.g || 1 };
       // one-shot at C4 for step rows, previews and the waveform
       const z = nearest(bank, 60), ratio = Math.pow(2, (60 - z.k) / 12);
