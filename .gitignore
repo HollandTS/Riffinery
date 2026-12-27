@@ -1,0 +1,8 @@
+# your own songs and exports stay on this PC
+projects/
+exports/
+
+__pycache__/
+*.pyc
+*.tmp
+*.part
