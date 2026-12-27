@@ -699,7 +699,7 @@ const ProjectBrowser = (() => {
   async function open() {
     if (md) return;
     if (!Disk.st.online) {
-      const go = await dialogBox('Projects folder', el('div', 'note', 'The projects folder needs the app’s own server (tools\\serve.js, which <b>Start Riffinery.bat</b> starts). It is not answering, so this page keeps the project in this browser only. You can still open a project file.'), 'Open a file…');
+      const go = await dialogBox('Projects folder', el('div', 'note', 'The projects folder needs the app’s own server (tools\\serve.js, which <b>Riffinery.exe</b> or <b>Start Riffinery.bat</b> starts). It is not answering, so this page keeps the project in this browser only. You can still open a project file.'), 'Open a file…');
       if (go) ProjectFile.openFile();
       return;
     }

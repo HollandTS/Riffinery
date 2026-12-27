@@ -75,7 +75,7 @@ const AudioIn = (() => {
 
   function errText(e) {
     if (!e) return 'Could not open the input';
-    if (e.name === 'NotAllowedError') return 'The browser blocked the microphone / audio input.' + (inClaude() ? ' Claude’s built-in browser never allows it: start the VST bridge (it can read the input for you), or use Start Riffinery.bat (opens Chrome).' : ' Click the icon left of the address bar → Site settings → Microphone → Allow.');
+    if (e.name === 'NotAllowedError') return 'The browser blocked the microphone / audio input.' + (inClaude() ? ' Claude’s built-in browser never allows it: start the VST bridge (it can read the input for you), or start Riffinery with Riffinery.exe or Start Riffinery.bat (they open Chrome or Edge).' : ' Click the icon left of the address bar → Site settings → Microphone → Allow.');
     if (e.name === 'NotFoundError') return 'No audio input found. Plug in a microphone or audio interface' + (inClaude() ? ', or start the VST bridge (it can read the input for you).' : '.');
     if (e.name === 'NotReadableError') return 'The input is busy or failed (another program may be using it exclusively): ' + e.message;
     return 'Could not open the input: ' + e.message;

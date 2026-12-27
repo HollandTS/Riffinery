@@ -237,7 +237,7 @@ function createPlugins(area) {
     if (!B.online) {
       body.appendChild(el('div', 'voff', `<h3>VST plugins need the bridge</h3>
         <p>Browsers can't load VST plugins, so a small helper hosts them for this app. Each plugin runs in its own sandbox, so a crashing plugin can't take anything down.</p>
-        <ol><li>Double-click <b>tools\\start_vst_bridge.bat</b> in the Riffinery folder. The first run installs the <i>pedalboard</i> library.</li>
+        <ol><li>It starts together with the app (Riffinery.exe or Start Riffinery.bat). To start it by hand, double-click <b>tools\\start_vst_bridge.bat</b> in the Riffinery folder.</li>
         <li>Leave its window open. This panel connects by itself.</li></ol>
         <p class="note">VST3 plugins are scanned from <code>C:\\Program Files\\Common Files\\VST3</code>; you can add more folders later.</p>`));
       return;

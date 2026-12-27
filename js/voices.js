@@ -1,4 +1,4 @@
-// Riffinery - synthesized drum voices (ported and extended from Tiberium Beats' C++ engine).
+// Riffinery - synthesized drum voices.
 // Every voice renders a mono one-shot into a Float32Array. No sample files needed.
 'use strict';
 

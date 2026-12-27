@@ -1,19 +1,30 @@
 # Riffinery
 
-A no-install music tool for making C&C Tiberian Sun / Red Alert 2 style tracks.
-Phase 1: an advanced drum sequencer with Looperator-style effect lanes.
+A free music maker for Command & Conquer style tracks: the industrial, breakbeat and synth sound of Tiberian Sun and Red Alert 2.
+Drum sequencer with glitch effect lanes, piano roll, playlist, recording and VST3 plugins, running in its own browser window on your PC.
 
-## Run it
+![Riffinery](docs/screenshot.png)
 
-Double-clicking `index.html` won't work because the browser blocks local scripts from file pages. Serve the folder instead:
+## Download and run (Windows)
 
-```
-node tools/serve.js
-```
+1. Get `Riffinery-…-win64.zip` from the [latest release](https://github.com/HollandTS/Riffinery/releases/latest).
+2. Unzip the whole folder somewhere you can write to, like Documents (not Program Files).
+3. Start **Riffinery.exe**. It opens the app in a Chrome or Edge window. Nothing to install.
 
-Then open http://127.0.0.1:5177. No packages to install. Or double-click **Start Riffinery.bat**, which also starts the VST/MIDI bridge.
+Keep the black console window open while you work; closing it quits Riffinery. The .exe isn't signed, so Windows SmartScreen may warn the first time: *More info* → *Run anyway*.
 
-Your projects are kept in the `projects/` folder next to the app (see *Projects on disk* below). After updating the app, close the old server window once so the new one starts.
+Your songs are in the `projects` folder next to the .exe. To update, unzip the new version over the old folder; your `projects` and `exports` stay.
+
+### Run it from the source
+
+You need [Node.js](https://nodejs.org), and [Python](https://www.python.org) for the VST/MIDI bridge (optional). There are no packages to install and no build step.
+
+- Windows: double-click **Start Riffinery.bat**. It starts the server and the bridge and opens the app.
+- Anything else: run `node tools/serve.js` and open http://127.0.0.1:5177. The VST/MIDI bridge is Windows only.
+
+Opening `index.html` directly doesn't work: browsers block local scripts on file pages.
+
+To build the Windows download yourself: `python tools/build_release.py 1.0.0`, in a Python environment with `pyinstaller` and `pedalboard`.
 
 ## What's in it
 
@@ -37,7 +48,6 @@ Your projects are kept in the `projects/` folder next to the app (see *Projects 
   - Pick one from the Sound menu (top section) or the Library's Instruments folder. A new instrument channel opens straight in the piano roll.
   - Each note plays the nearest recorded note, re-pitched. Decay sets the release.
   - Credits and licences are in samples/LICENSES.md. Rebuild with tools/fetch_instruments.py.
-- **Start**: double-click **Start Riffinery.bat**. It starts the server and the VST/MIDI bridge, then opens the app in its own Chrome/Edge window.
 - **MIDI target** (🎹 chip in the top bar): choose what your keyboard plays.
   - **Selected channel**: whatever you clicked last.
   - **Under the mouse**: Blender style.
@@ -57,7 +67,7 @@ Your projects are kept in the `projects/` folder next to the app (see *Projects 
   - Clicking the track header makes it the MIDI target. REC in song mode writes into the part under the playhead, and makes a new part where there is none.
 - **Playlist editing**: Alt+click cuts clips (a red line shows where, snapped to the toolbar's Snap; every selected clip is cut). Drag a clip's top corners to fade it in or out (equal-power curves, also in the export).
 - **Audio recording** from a microphone, a guitar or bass through a USB audio interface, a keyboard, anything Windows sees as an input.
-  - It works in every browser: when the browser has no microphone access (Claude's built-in one never does), the input comes through the VST bridge instead. Settings → Audio → Recording input lists both kinds (the bridge ones under *Through the VST bridge*), with In 1 / In 2 level meters, a **Test input** button and an input gain (−12…+24 dB).
+  - It works in every browser: when the browser has no microphone access (some embedded browsers never do), the input comes through the VST bridge instead. Settings → Audio → Recording input lists both kinds (the bridge ones under *Through the VST bridge*), with In 1 / In 2 level meters, a **Test input** button and an input gain (−12…+24 dB).
   - **+ Audio** adds an audio track. In its Properties pick the input: **In 1** (left, e.g. the guitar jack), **In 2** (right, e.g. the mic jack), **both mixed**, or **stereo**. Two tracks on In 1 and In 2 record two takes at once.
   - Arm it (● on the track header), then press REC + play in song mode. Toggling REC while playing punches in and out; nothing from before you pressed play (or the count-in) ends up in the take.
   - **🎧 Monitor** on a track plays the input live **through the track's effects** (an amp, delay and reverb on a guitar track, for example). Use headphones.
@@ -89,7 +99,7 @@ Your projects are kept in the `projects/` folder next to the app (see *Projects 
   - ☆ favourites; right-click for folders and more.
 - **Settings** (⚙ in the top bar): audio output device and latency, MIDI source and devices, computer keyboard, VST folders and loaded plugins, export defaults (rate, 8/16/24-bit, mono, tail, normalize), and layout reset.
 - **Computer keyboard as MIDI** (⌨ in the top bar): Z–M and Q–U rows play like a piano; − and = change the octave.
-- **MIDI without browser permission**: when the browser blocks Web MIDI (Claude's built-in browser always does), MIDI comes through the VST bridge, which reads devices via Windows.
+- **MIDI without browser permission**: when the browser blocks Web MIDI (some embedded browsers always do), MIDI comes through the VST bridge, which reads devices via Windows.
 - **Samples**: drop any WAV/MP3/OGG on a row (e.g. a one-shot bounced from a VST).
 - **Export WAV**: 44.1k, 48k, or 22.05k for TS/RA2.
 
@@ -137,19 +147,19 @@ Your projects are kept in the `projects/` folder next to the app (see *Projects 
 
 ## Projects on disk
 
-The app's server keeps every project in `Riffinery/projects/<name>/`, so Claude's built-in browser, Chrome and the start .bat all see the same projects.
+The app's server keeps every project in `Riffinery/projects/<name>/`, so every browser you open the app in sees the same projects.
 
 - **Autosave**: a second after every change the project is written to its folder. A new project gets its folder (`Untitled`, `Untitled (2)`…) as soon as you change something. **Ctrl+S** saves at once (and asks for a name the first time), **Ctrl+Shift+S** saves a copy under a new name and keeps the copy open.
 - **Project browser** (**Ctrl+O**, or the project menu → *Projects…*): every project with its tempo, length, tracks, size and last change. Search by typing. Open (Enter or double-click), rename (F2), duplicate, export, show in Explorer, or move to the trash (Del). The trash keeps deleted projects until you empty `projects/.trash` yourself; restore them from the *Trash* button.
-- **Two windows**: open the app in Chrome and in Claude's browser at the same time and they stay in step. Coming back to a window loads the newer version from the folder; if both windows changed the project, the app asks which version to keep (the other one stays in *Restore a backup*).
+- **Two windows**: open the app in two browsers at the same time and they stay in step. Coming back to a window loads the newer version from the folder; if both windows changed the project, the app asks which version to keep (the other one stays in *Restore a backup*).
 - **Everything in one file**: project menu → *Export as one file (.riffproj)…* (or *Export .riffproj* in the project browser) writes `exports/<name>.riffproj`: the project plus every recording, sample and VST setting it uses. Open it on any PC with *Open a file…* or by dropping it onto the app; it becomes a project in that PC's projects folder. A .riffproj is a zip, so any unzip tool can look inside.
 - In a project folder: `project.json`, `meta.json`, `audio/*.wav` (32-bit float, any audio program opens them) and `vst/*.txt` (plugin states). Ctrl+S also tidies away audio the project no longer uses.
 - Without the server (for example `index.html` opened some other way) the project stays in the browser, and Ctrl+S saves a file as before.
 
 ## VST plugins
 
-Browsers can't load VST plugins, so `tools/vst_bridge.py` hosts them. It uses Spotify's *pedalboard* library.
-- Double-click `tools\start_vst_bridge.bat`. The first run installs pedalboard; leave the window open.
+Browsers can't load VST plugins, so a small helper, the bridge (`tools/vst_bridge.py`), hosts them with Spotify's *pedalboard* library.
+- Riffinery.exe and Start Riffinery.bat start it for you. To start it by hand, double-click `tools\start_vst_bridge.bat` and leave the window open. From the source, the first run installs pedalboard.
 - Then open the **VST Plugins** panel.
 - Every plugin runs in its own process, so a plugin that crashes (e.g. MT-PowerDrumKit) only fails to load and takes nothing else down.
 - The bridge listens only on 127.0.0.1:5178 and only answers this app's page.
@@ -161,7 +171,7 @@ the same way Looperator works. Shape and throw FX are Web Audio nodes automated 
 
 ## Files
 
-- `js/voices.js`: drum synthesis (ported from Tiberium Beats' C++ engine)
+- `js/voices.js`: drum synthesis
 - `js/kits.js`: kits and starter patterns
 - `js/fx.js`: effect lane types, presets, master patterns
 - `js/engine.js`: scheduler, slice playback, lane nodes, offline export
@@ -180,9 +190,47 @@ the same way Looperator works. Shape and throw FX are Web Audio nodes automated 
 - `js/projects.js`: projects on disk, the project browser, .riffproj bundles
 - `tools/serve.js`: the app's web server and the projects folder
 - `tools/vst_bridge.py`: local VST3 host (also MIDI and audio input when the browser blocks them)
+- `tools/launcher.js`: what Riffinery.exe runs
+- `tools/build_release.py`: builds the Windows download
+- `tools/fetch_instruments.py`: downloads and prepares the instrument library
 
 ## Roadmap
 
 See **[ROADMAP.md](ROADMAP.md)**: the full plan of user-friendliness, QOL and new features. Every item has an ID (A1, D3, J4…), and the two quick-win bundles (QW1 comfort, QW2 music) are done.
 
-License: GPL-3.0-or-later (it ports code from Tiberium Beats).
+## Credits
+
+Riffinery is made by HollandTS. It stands on the work of many others:
+
+**Sounds that come with it**
+
+| What | By | License |
+|---|---|---|
+| Drum samples from [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples) | freesound.org contributors and The Black Dog, collected by the Sonic Pi project | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| GMRockKit, from [Hydrogen](https://github.com/hydrogen-music/hydrogen) | Glen MacArthur, Sebastian Moors | GPL |
+| TR808EmulationKit, from [Hydrogen](https://github.com/hydrogen-music/hydrogen) | ArtemioLabs | GPL |
+| [Salamander Grand Piano V2](https://github.com/Tonejs/audio/tree/master/salamander) | Alexander Holm (files from the Tone.js audio repository) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Orchestra: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | Versilian Studios: Sam Gossner, Simon Dalzell, Elan Hickler / Soundemote | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Synths, guitars, basses, keys, world: FluidR3 GM, from [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts) | Frank Wen, rendered by Benjamin Gleitzman | [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) |
+
+The instruments were trimmed, faded and converted to OGG. **[samples/LICENSES.md](samples/LICENSES.md)** credits every single sample, lists the changes, and has a credit line you can copy when you publish a track.
+
+**Software it uses**
+
+| What | By | License | In the download |
+|---|---|---|---|
+| [Pedalboard](https://github.com/spotify/pedalboard) 0.9.26 (hosts the VST3 plugins) | Spotify | GPL-3.0 | yes, in `bridge` |
+| ↳ inside Pedalboard | [JUCE](https://juce.com) and the [VST3 SDK](https://github.com/steinbergmedia/vst3sdk) (Steinberg); [Rubber Band](https://github.com/breakfastquay/rubberband); [FFTW](https://www.fftw.org); [LAME](https://lame.sourceforge.io); [libgsm](http://quut.com/gsm/); [dr_wav](https://github.com/mackron/dr_libs) (David Reid) | GPL-3.0; GPL-2.0 or later; GPL-2.0 or later; LGPL-2.0; ISC; public domain | yes, in `bridge` |
+| [NumPy](https://numpy.org) | NumPy developers | BSD-3-Clause and others | yes, in `bridge` |
+| [Python](https://www.python.org) | Python Software Foundation | PSF License | yes, in `bridge` |
+| [PyInstaller](https://pyinstaller.org) (packs the bridge) | PyInstaller Development Team | GPL-2.0 with an exception for packed apps | its starter, in `bridge` |
+| [Node.js](https://nodejs.org) | Node.js contributors | MIT and others | yes, in `Riffinery.exe` |
+| [FFmpeg](https://ffmpeg.org) (converted the instrument samples) | FFmpeg developers | LGPL / GPL | no |
+
+The full license texts are in the `licenses` folder of the download. The source of Riffinery is this repository; the source of the exact Pedalboard version used is at [spotify/pedalboard v0.9.26](https://github.com/spotify/pedalboard/tree/v0.9.26).
+
+## License
+
+Riffinery is free software under the **GNU General Public License v3.0 or later**, see [LICENSE](LICENSE). The sounds keep their own licenses, listed above. Music you make with Riffinery is yours.
+
+Riffinery is a fan project. It is not affiliated with or endorsed by Electronic Arts, and it contains no sounds or music from the games. Command & Conquer, Tiberian Sun and Red Alert are trademarks of Electronic Arts. Other product names, such as VST (Steinberg), FL Studio, Cubase, Looperator, Blender and TR-808 (Roland), belong to their owners and are only mentioned to describe features.

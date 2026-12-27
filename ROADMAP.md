@@ -1,12 +1,12 @@
 # Riffinery — Roadmap: user-friendliness, QOL and new features
 
-**Done so far:** drum sequencer with FX lanes, patterns and playlist, piano roll, 85 instruments, the library, VST plugins through the bridge, MIDI (Web MIDI and the bridge), MIDI target, instrument and audio tracks, clip cutting and fades, audio recording from any input (also in Claude's browser, through the bridge), effects and FX lanes on every playlist track, automation (volume, pan, master, tempo, FX settings, track effects, VST knobs), both quick-win bundles (**QW1 comfort pack**, **QW2 music pack**) and **projects on disk** (A1–A3). Done items are marked ✅ below.
+**Done so far:** drum sequencer with FX lanes, patterns and playlist, piano roll, 85 instruments, the library, VST plugins through the bridge, MIDI (Web MIDI and the bridge), MIDI target, instrument and audio tracks, clip cutting and fades, audio recording from any input (also through the bridge, when the browser blocks it), effects and FX lanes on every playlist track, automation (volume, pan, master, tempo, FX settings, track effects, VST knobs), both quick-win bundles (**QW1 comfort pack**, **QW2 music pack**) and **projects on disk** (A1–A3). Done items are marked ✅ below.
 
-**How to use this plan:** say **"Start QW1"** for a bundle, **"Start A1"** for one item, or **"Start phase D"** for a whole phase. Items are built one at a time and tested in the browser, like before.
+Items have an ID (A1, D3, J4…) and are built one at a time. Ideas and requests are welcome as GitHub issues; mention the ID if there is one.
 
 **Legend:**
 - Size: **S** = quick, **M** = about one session, **L** = big, several sessions.
-- **★** = my top picks.
+- **★** = top picks.
 
 ---
 
@@ -19,7 +19,7 @@
 5. **Finding things:** B1 command search (F3), C8 workspaces, C9 interface size and themes.
 6. **Mixing:** G1 mixer, G3 insert effects on channels (tracks have them now), G7 loudness meter.
 7. **Samples:** H1 sample editor, H2 beat slicer.
-8. **Your MiniLab:** I1 MIDI learn, I2 Quick Controls.
+8. **MIDI controllers:** I1 MIDI learn, I2 Quick Controls.
 9. **Game export pack:** J1 game formats, J2 theme.ini helper, J4 seamless loops, J6 in-game preview.
 10. **Composing helpers:** F1 key and scale, F2 chords, F9 MIDI files, F14 variations.
 
@@ -31,7 +31,7 @@ After that, anything below in any order.
 
 Projects now live in `Riffinery/projects/` with all their audio, so every browser sees the same work, and a `.riffproj` file carries a whole project to another PC.
 
-- **A1 ★ Projects on disk** · M · ✅ done — The local server keeps your projects in `Riffinery/projects/`. Claude's browser, Chrome and the start .bat then all see the same projects, and autosave goes there too. Two windows stay in step; if both changed the project, the app asks which version to keep.
+- **A1 ★ Projects on disk** · M · ✅ done — The local server keeps your projects in `Riffinery/projects/`. Every browser then sees the same projects, and autosave goes there too. Two windows stay in step; if both changed the project, the app asks which version to keep.
 - **A2 ★ Project browser** · M · ✅ done — A list of your projects showing tempo, length and last change. Open, rename, duplicate, search, or delete them (deleted ones go to a trash folder first). Ctrl+O.
 - **A3 ★ Everything in one file** · M · ✅ done — "Export as one file" writes one `.riffproj` file holding the project plus every sample, recording and VST setting it uses. Opening it brings all the audio back, on any PC.
 - **A4 ★ Automatic backups** · S · ✅ done — A backup every few minutes, with the last 30 kept. "Restore a backup…" lists them by time ("12 minutes ago").
@@ -138,7 +138,7 @@ Projects now live in `Riffinery/projects/` with all their audio, so every browse
 - **G2 ★ Meters everywhere** · S · ✅ done — Small level meters in the rack and on tracks, and a master meter with a clip light in the top bar.
 - **G3 Insert effects** · L — An effect chain per channel: EQ, compressor, reverb, delay, chorus, distortion, filter and bitcrusher, with presets. Everything can be automated. **Playlist tracks have this now** (12 effects, presets, 10 chains, automatable); channels in the rack are next, reusing the same effects.
 - **G3b Track FX lanes** · M · ✅ done — The Looperator-style lanes on whole playlist tracks, painted along the song, on pattern clips and audio clips alike.
-- **G3c Recording from anything** · M · ✅ done — Microphone, guitar through a USB interface, keyboard: In 1 / In 2 / stereo per track, several tracks at once, monitoring through the track's effects, input gain, and a latency measurement. Works in Claude's browser through the VST bridge.
+- **G3c Recording from anything** · M · ✅ done — Microphone, guitar through a USB interface, keyboard: In 1 / In 2 / stereo per track, several tracks at once, monitoring through the track's effects, input gain, and a latency measurement. Works through the VST bridge when the browser blocks the input.
 - **G4 Buses and sends** · M — Shared reverb and delay buses with a send knob per channel, and grouping channels into a "Drums" bus.
 - **G5 Sidechain ducking** · M — Make any channel or bus duck when the kick hits (the pumping sound), with amount and release.
 - **G6 Master chain controls** · M — Open up the master compressor and limiter that already run, add an EQ, with presets "Clean", "Loud" and "Game-ready".
@@ -164,7 +164,7 @@ Projects now live in `Riffinery/projects/` with all their audio, so every browse
 - **H11 Sample export** · S — Save a channel's (edited) sample as a WAV.
 - **H12 ★ Live VST playing** · L · experimental — Hear the real plugin while you play, instead of the rendered one-shot: the bridge plays it straight to your speakers in real time.
 
-## Phase I — MIDI controller (your MiniLab mkII) and hands-on control
+## Phase I — MIDI controller and hands-on control
 
 - **I1 ★ MIDI learn** · M — Right-click any slider or button → "Learn MIDI", then turn a knob. Mappings are saved, with a list to manage them.
 - **I2 ★ Quick Controls** · M — 8 knobs follow the selected channel (volume, pan, decay, tone, filter, FX amounts), like Cubase's Quick Controls. A small panel shows what each knob does.
@@ -173,13 +173,13 @@ Projects now live in `Riffinery/projects/` with all their audio, so every browse
 - **I5 Transport from the controller** · S — Map play, stop, record and loop to pads or buttons.
 - **I6 Sustain pedal, pitch and mod** · M — Sustain pedal for instruments; pitch bend and mod wheel recorded into CC lanes (F10).
 - **I7 Velocity curves** · S — Soft, normal or hard response, or a fixed velocity.
-- **I8 Controller presets** · S — A ready-made MiniLab mkII map. Other controllers can be learned.
+- **I8 Controller presets** · S — Ready-made maps, starting with the Arturia MiniLab mkII. Other controllers can be learned.
 
 ## Phase J — Export and the C&C game workflow
 
-- **J1 ★ Game-ready export** · M — Export straight to the games' formats: Westwood AUD for Tiberian Sun and IMA-ADPCM WAV for Red Alert 2, at 22,050 Hz. I'll check the exact format details against your game files first.
+- **J1 ★ Game-ready export** · M — Export straight to the games' formats: Westwood AUD for Tiberian Sun and IMA-ADPCM WAV for Red Alert 2, at 22,050 Hz. The exact format details get checked against real game files first.
 - **J2 ★ theme.ini helper** · S — Writes the music entry (name, file, length, repeat, side) ready to paste into theme.ini or thememd.ini.
-- **J3 MIX packing / mod install** · M — Packs the exported music into a MIX for your mod, or copies it into your mod folder after you confirm. Reuses what TS Voice Forge already does.
+- **J3 MIX packing / mod install** · M — Packs the exported music into a MIX for your mod, or copies it into your mod folder after you confirm.
 - **J4 ★ Seamless loop export** · M — Renders the song so reverb and echo tails at the end continue into the start: no click or gap when the game repeats it.
 - **J5 Game loudness match** · S — Normalizes to a loudness close to the original game music, with presets for TS and RA2, so your track sits right next to the others.
 - **J6 ★ In-game sound preview** · S — A master switch that imitates the game's playback (22 kHz plus ADPCM compression), so you hear how it will sound before exporting.
@@ -207,7 +207,7 @@ Projects now live in `Riffinery/projects/` with all their audio, so every browse
 ## Fixes and leftovers from earlier steps
 
 - Audio recorded while the tempo is automated lands slightly off: recording assumes a fixed tempo.
-- Recording through the VST bridge (Claude's browser) adds a short delay to monitoring; takes are still placed on the beat. Chrome/Edge read the input directly, with less delay.
+- Recording through the VST bridge (when the browser blocks the input) adds a short delay to monitoring; takes are still placed on the beat. Chrome/Edge read the input directly, with less delay.
 - VST parts with automated knobs skip their slice FX (stutter, loop roll, reverse…).
 - Moving a VST knob while recording automation is heard from the next pass, after the re-render.
 - The playlist doesn't scroll along with the playhead (D7 fixes it).

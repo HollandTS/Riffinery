@@ -6,3 +6,9 @@ __pycache__/
 *.pyc
 *.tmp
 *.part
+
+# release builds (tools/build_release.py)
+dist/
+
+# the bridge remembers your own VST folders here
+tools/vst_bridge_config.json
